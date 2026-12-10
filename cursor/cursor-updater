@@ -1,0 +1,26 @@
+#!/bin/sh
+
+case "$(uname -m)" in
+  x86_64) ARCH=x86_64 ;;
+  *) echo "Package for $(uname -m) architecture is not available." ; exit 1 ;;
+esac
+
+CHANNEL=${CHANNEL:-3.33}
+LATEST=$(curl -sI "https://api2.cursor.sh/updates/download/golden/linux-x64-deb/cursor/${CHANNEL}" \
+  | tr -d '\r' \
+  | awk 'tolower($1)=="location:"{print $2}' \
+  | sed -n 's|.*/cursor_\([^_]*\)_amd64\.deb|\1|p')
+CURRENT=$(ls /var/log/packages/ 2>/dev/null | grep "^cursor-" | cut -d"-" -f2 | head -1)
+
+if [ -n "$LATEST" ] && [ "x$LATEST" != "x$CURRENT" ]; then
+    BUILD="1"
+    TAG="_auto"
+    PKGNAM=$(basename $0 -updater)
+    VERSION=${LATEST}
+    ( cd /usr/doc/cursor-${CURRENT}/SlackBuild \
+      && source ./cursor.SlackBuild \
+      && /sbin/upgradepkg /tmp/cursor-$LATEST-$ARCH-$BUILD$TAG.txz \
+      && cd /usr/doc/cursor-${CURRENT}/SlackBuild \
+      && rm -f cursor_${LATEST}_amd64.deb ${CHANNEL}
+    )
+fi

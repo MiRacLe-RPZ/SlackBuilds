@@ -53,6 +53,17 @@ SLACKBUILD MD5SUM_x86_64:
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  Web debugging proxy application (Built using the deb package)
 
+SLACKBUILD NAME: cursor
+SLACKBUILD LOCATION: ./cursor
+SLACKBUILD FILES: cursor-updater cursor.SlackBuild cursor.info doinst.sh slack-desc
+SLACKBUILD VERSION: 3.33.23
+SLACKBUILD DOWNLOAD: https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/linux/x64/deb/amd64/deb/cursor_3.33.23_amd64.deb
+SLACKBUILD DOWNLOAD_x86_64: 
+SLACKBUILD MD5SUM: aba28f04e683ad4312f1091734e7eeb4
+SLACKBUILD MD5SUM_x86_64: 
+SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
+SLACKBUILD SHORT DESCRIPTION:  cursor (The AI Code Editor)
+
 SLACKBUILD NAME: davmail
 SLACKBUILD LOCATION: ./davmail
 SLACKBUILD FILES: davmail.SlackBuild davmail.desktop davmail.info davmail.sh doinst.sh slack-desc
