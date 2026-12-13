@@ -31,7 +31,7 @@ if [ "x${VERSION}" == "x" ]; then
   fi
 fi
 
-VERSION=${VERSION:-1.18.32}
+VERSION=${VERSION:-1.19.6}
 BUILD=${BUILD:-2}
 TAG=${TAG:-_rpz}
 PKGTYPE=${PKGTYPE:-txz}

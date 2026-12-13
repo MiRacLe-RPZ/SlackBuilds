@@ -1,0 +1,89 @@
+#!/bin/sh
+
+# Copyright 2026  MiRacLe.RPZ
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+# THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+# EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+# OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+# ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+set -e
+
+PKGNAM=$(basename $0 .SlackBuild)
+INFOFILE="$(pwd)/${PKGNAM}.info"
+if [ -f $INFOFILE ]; then
+    source $INFOFILE
+fi
+
+VERSION=${VERSION:-5.2.3}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_rpz}
+PKGTYPE=${PKGTYPE:-txz}
+
+case "$(uname -m)" in
+  x86_64) ARCH=x86_64 ;;
+  *) echo "Package for $(uname -m) architecture is not available." ; exit 1 ;;
+esac
+
+CWD=$(pwd)
+TMP=${TMP:-/tmp/rpz}
+PKG=$TMP/package-$PKGNAM
+OUTPUT=${OUTPUT:-/tmp}
+SOURCE=${CWD}/charles-proxy5_${VERSION}_amd64.deb
+SRCURL=${DOWNLOAD:-https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy5/charles-proxy5_${VERSION}_amd64.deb}
+
+if [ ! -e "$SOURCE" ]; then
+  echo "Downloading '$(basename "$SOURCE")'."
+  if ! wget --no-check-certificate -nv -T 30 -O "$SOURCE" "$SRCURL"; then
+    echo "Downloading '$(basename "$SOURCE")' failed... aborting the build."
+    rm -f "$SOURCE"
+    exit 1
+  fi
+fi
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $PKG
+ar p ${SOURCE} data.tar.zst | tar --use-compress-program=unzstd -xv || exit 1
+chown -R root:root .
+chmod -R u+w,go+r-w,a-s .
+
+# Make sure top-level perms are correct:
+chmod 0755 .
+
+# Charles 4 owns /usr/bin/charles. This deb only ships /usr/bin/charles5 and
+# creates "charles" in postinst via update-alternatives, which Slackware does
+# not run. Keep the names apart, and point the menu entry at charles5.
+if [ -f usr/share/applications/charles-proxy5.desktop ]; then
+  sed -i \
+    -e 's|^Exec=charles$|Exec=charles5|' \
+    -e 's|^Exec=charles |Exec=charles5 |' \
+    -e 's|^Name=Charles$|Name=Charles 5|' \
+    usr/share/applications/charles-proxy5.desktop
+fi
+
+mkdir -p $PKG/usr/doc/$PKGNAM-$VERSION/SlackBuild/
+cp -a $CWD/$PKGNAM.SlackBuild $CWD/slack-desc $CWD/doinst.sh \
+  $PKG/usr/doc/$PKGNAM-$VERSION/SlackBuild/
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
+
+cd $PKG
+chown -R root:root $PKG
+
+/sbin/makepkg -l y -c n $OUTPUT/$PKGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

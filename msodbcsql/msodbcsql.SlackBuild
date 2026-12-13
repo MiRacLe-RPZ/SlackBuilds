@@ -88,8 +88,20 @@ mv usr/share/doc/msodbcsql{18,}
 
 sed 's/msodbcsql18/msodbcsql/g' -i opt/microsoft/msodbcsql/etc/odbcinst.ini
 
-rm $PKG/opt/microsoft/msodbcsql/lib64/libmsodbcsql-18.so
-( cd usr/lib64 ; ln -sf /opt/microsoft/msodbcsql/lib64/libmsodbcsql-18.3.so.1.1 libmsodbcsql-18.so )
+# Older debs shipped an unversioned symlink beside the library.
+rm -f opt/microsoft/msodbcsql/lib64/libmsodbcsql-18.so
+
+# Deb links are absolute and still name the pre-rename msodbcsql18 tree.
+# Keep the soname from the archive (18.7.so.1.1, and 18.3.so.1.1 before it).
+for link in usr/lib/libmsodbcsql-18.so usr/lib64/libmsodbcsql-18.so; do
+  if [ -L "$link" ]; then
+    ln -sfn "$(readlink "$link" | sed 's/msodbcsql18/msodbcsql/')" "$link"
+  fi
+done
+if [ ! -L usr/lib64/libmsodbcsql-18.so ]; then
+  lib=$(echo opt/microsoft/msodbcsql/lib64/libmsodbcsql-18*.so.*)
+  ln -s "/opt/microsoft/msodbcsql/lib64/$(basename "$lib")" usr/lib64/libmsodbcsql-18.so
+fi
 
 
 mkdir -p $PKG/install

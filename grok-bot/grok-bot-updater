@@ -1,0 +1,25 @@
+#!/bin/sh
+
+case "$(uname -m)" in
+  x86_64) ARCH=x86_64 ;;
+  *) echo "Package for $(uname -m) architecture is not available." ; exit 1 ;;
+esac
+
+FEED=$(curl -fsSL "https://api2.cursor.sh/updates/api/download/stable/linux-x64/sand" || true)
+LATEST=$(printf '%s\n' "$FEED" | tr ',' '\n' | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')
+DEBURL=$(printf '%s\n' "$FEED" | tr ',' '\n' | sed -n 's/.*"debUrl":"\([^"]*\)".*/\1/p')
+CURRENT=$(ls /var/log/packages/ 2>/dev/null | grep "^grok-bot-" | cut -d"-" -f3 | head -1)
+
+if [ -n "$LATEST" ] && [ -n "$DEBURL" ] && [ "x$LATEST" != "x$CURRENT" ]; then
+    BUILD="1"
+    TAG="_auto"
+    PKGNAM=$(basename $0 -updater)
+    VERSION=${LATEST}
+    DOWNLOAD=${DEBURL}
+    ( cd /usr/doc/grok-bot-${CURRENT}/SlackBuild \
+      && source ./grok-bot.SlackBuild \
+      && /sbin/upgradepkg /tmp/grok-bot-$LATEST-$ARCH-$BUILD$TAG.txz \
+      && cd /usr/doc/grok-bot-${CURRENT}/SlackBuild \
+      && rm -f "grok-bot_${LATEST}_amd64.deb" "$(basename "$DEBURL")"
+    )
+fi

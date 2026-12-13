@@ -1,0 +1,33 @@
+config() {
+  NEW="$1"
+  OLD="$(dirname $NEW)/$(basename $NEW .new)"
+  # If there's no config file by that name, mv it over:
+  if [ ! -r $OLD ]; then
+    mv $NEW $OLD
+  elif [ "$(cat $OLD | md5sum)" = "$(cat $NEW | md5sum)" ]; then
+    # toss the redundant copy
+    rm $NEW
+  fi
+  # Otherwise, we leave the .new copy for the admin to consider...
+}
+
+preserve_perms() {
+  NEW="$1"
+  OLD="$(dirname $NEW)/$(basename $NEW .new)"
+  if [ -e $OLD ]; then
+    cp -a $OLD ${NEW}.incoming
+    cat $NEW > ${NEW}.incoming
+    mv ${NEW}.incoming $NEW
+  fi
+  config $NEW
+}
+
+# A stock recursor.yml would take priority over an existing old-style
+# recursor.conf, so leave the example as .new in that case.
+if [ -r etc/recursor.conf ] && [ ! -r etc/recursor.yml ]; then
+  true
+else
+  config etc/recursor.yml.new
+fi
+preserve_perms etc/rc.d/rc.pdns-recursor.new
+

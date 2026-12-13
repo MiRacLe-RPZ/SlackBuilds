@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.  Line
+# up the first '|' above the ':' following the base package name, and the '|'
+# on the right side marks the last column you can put a character in.  You must
+# make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':'.
+
+        |-----handy-ruler------------------------------------------------------|
+charles5: charles5 (Web debugging proxy)
+charles5:
+charles5: Charles is an HTTP proxy / HTTP monitor / reverse proxy. This package
+charles5: is Charles 5, repackaged from the official amd64 .deb. It installs
+charles5: beside Charles 4. The launcher is /usr/bin/charles5.
+charles5:
+charles5:
+charles5:
+charles5:
+charles5: Homepage: https://www.charlesproxy.com/
+charles5:

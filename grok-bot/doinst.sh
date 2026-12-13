@@ -22,4 +22,12 @@ preserve_perms() {
   config ${NEW}
 }
 
-#preserve_perms etc/rc.d/rc.fprintd.new
+preserve_perms etc/cron.daily/grok-bot-updater.new
+
+if [ -x /usr/bin/update-desktop-database ]; then
+  /usr/bin/update-desktop-database -q usr/share/applications
+fi
+
+if [ -x /usr/bin/gtk-update-icon-cache ]; then
+  /usr/bin/gtk-update-icon-cache -f usr/share/icons/hicolor >/dev/null 2>&1
+fi

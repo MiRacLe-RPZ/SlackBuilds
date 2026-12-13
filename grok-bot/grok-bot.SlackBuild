@@ -1,0 +1,108 @@
+#!/bin/sh
+
+# Copyright 2026  MiRacLe.RPZ
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+# THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+# EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+# OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+# ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+PRGNAM=grok-bot
+PKGNAM=${PKGNAM:-$(basename $0 .SlackBuild)}
+
+if [ "x${VERSION}" == "x" ]; then
+
+  INFOFILE="$(pwd)/${PKGNAM}.info"
+  if [ -f $INFOFILE ]; then
+    source $INFOFILE
+  fi
+fi
+
+VERSION=${VERSION:-1.11.1}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_rpz}
+PKGTYPE=${PKGTYPE:-txz}
+
+case "$(uname -m)" in
+  x86_64) DEBARCH="amd64" ; LIBDIRSUFFIX="64" ; ARCH=x86_64 ;;
+  *) echo "Package for $(uname -m) architecture is not available." ; exit 1 ;;
+esac
+
+CWD=$(pwd)
+TMP=${TMP:-/tmp/rpz}
+PKG=$TMP/package-$PKGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+SRCURL=${DOWNLOAD:-https://downloads.cursor.com/grokbot/stable/67ecf8bbbfe86f0920c3e9f52850c082312efed2/linux/x64/grok-bot_1.11.1_amd64.deb}
+SOURCE="${CWD}/$(basename $SRCURL)"
+if [ ! -e $SOURCE ]; then
+  SOURCE="${CWD}/grok-bot_${VERSION}_${DEBARCH}.deb"
+fi
+
+if [ ! -e $SOURCE ]; then
+   echo "Downloading '$(basename ${SOURCE})'."
+   wget --no-check-certificate -nv -T 30 -O "${SOURCE}" "${SRCURL}" || true
+   if [ $? -ne 0 -o ! -s "${SOURCE}" ]; then
+      echo "Downloading '$(basename ${SOURCE})' failed... aborting the build."
+      mv -f "${SOURCE}" "${SOURCE}.FAIL"
+      exit 1
+   fi
+fi
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $PKG
+ar p ${SOURCE} data.tar.xz | tar xJv || exit 1
+chown -R root:root .
+chmod -R u+w,go+r-w,a-s .
+
+# Make sure top-level perms are correct:
+chmod 0755 .
+
+# Debian changelog and the apt repo added by postinst are not used here:
+rm -rf usr/share/doc
+
+# The install path contains a space. makepkg writes symlink targets unquoted,
+# so a symlink to "/opt/Grok Bot/grok-bot" would be recreated broken.
+mkdir -p $PKG/usr/bin
+cat > $PKG/usr/bin/grok-bot << 'EOF'
+#!/bin/sh
+exec "/opt/Grok Bot/grok-bot" "$@"
+EOF
+chmod 755 $PKG/usr/bin/grok-bot
+
+sed -i \
+  -e 's|^Exec=grok-bot -- %U|Exec=/usr/bin/grok-bot -- %U|' \
+  -e 's|^Icon=grok-bot|Icon=/usr/share/icons/hicolor/256x256/apps/grok-bot.png|' \
+  $PKG/usr/share/applications/grok-bot.desktop
+
+mkdir -p $PKG/install
+cp -a $CWD/slack-desc $CWD/doinst.sh $PKG/install
+
+mkdir -p $PKG/usr/doc/${PKGNAM}-${VERSION}/SlackBuild
+cp -a $CWD/$PKGNAM.SlackBuild $CWD/${PKGNAM}-updater $CWD/slack-desc $CWD/doinst.sh \
+  $PKG/usr/doc/${PKGNAM}-${VERSION}/SlackBuild
+cp -a "$PKG/opt/Grok Bot/LICENSE.electron.txt" \
+  "$PKG/opt/Grok Bot/LICENSES.chromium.html" \
+  $PKG/usr/doc/${PKGNAM}-${VERSION}/ 2>/dev/null || true
+
+mkdir -p $PKG/etc/cron.daily
+cp $CWD/${PKGNAM}-updater $PKG/etc/cron.daily/${PKGNAM}-updater.new
+chmod 755 $PKG/etc/cron.daily/${PKGNAM}-updater.new
+
+cd $PKG
+
+/sbin/makepkg -l y -c n $OUTPUT/$PKGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE
