@@ -1,8 +1,0 @@
-PRGNAM="jsl"
-VERSION="0.3.0"
-HOMEPAGE="https://sourceforge.net/p/javascriptlint"
-DOWNLOAD="https://sourceforge.net/code-snapshots/svn/j/ja/javascriptlint/code/javascriptlint-code-r387-tags-0.3.0-src.zip"
-MD5SUM="dd240f699a224e8dbd9acb172e082abc"
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"
-

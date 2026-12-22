@@ -1,7 +1,0 @@
-PRGNAM="redis"
-VERSION="8.12.2"
-HOMEPAGE="https://redis.io/"
-DOWNLOAD="https://github.com/redis/redis/archive/refs/tags/8.12.2.tar.gz"
-MD5SUM="0dff269c752a9790db8d20013a933d16"
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"

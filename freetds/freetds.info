@@ -1,7 +1,0 @@
-PRGNAM="freetds"
-VERSION="1.6.5"
-HOMEPAGE="https://www.freetds.org"
-DOWNLOAD="https://github.com/FreeTDS/freetds/releases/download/v1.6.5/freetds-1.6.5.tar.bz2"
-MD5SUM="a37500b3e9e944c0b759436aec2033b4"
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"

@@ -1,7 +1,0 @@
-PRGNAM="nginx"
-VERSION="1.25.3"
-HOMEPAGE="https://nginx.org/"
-DOWNLOAD="https://nginx.org/download/nginx-1.25.3.tar.gz"
-MD5SUM="92f07d33918ca0a09612665337d67f2b"
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"

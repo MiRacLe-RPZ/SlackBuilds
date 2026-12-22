@@ -12,5 +12,5 @@ All packages tested on -current(post 15.0) version
 2. Use *slapt-src* for build and install packages, ex:
 
            #slapt-src --update
-           #slapt-src --install phpstorm
+           #slapt-src --install heavy
 

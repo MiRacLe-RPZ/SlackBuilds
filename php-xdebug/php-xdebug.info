@@ -1,8 +1,0 @@
-PRGNAM="php-xdebug"
-VERSION="3.5.3"
-HOMEPAGE="https://xdebug.org"
-DOWNLOAD="https://pecl.php.net/get/xdebug-3.5.3.tgz"
-MD5SUM="49430e5aae3e3e3b4d47a2b4c51a89d6"
-REQUIRES=""
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"

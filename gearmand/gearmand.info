@@ -1,7 +1,0 @@
-PRGNAM="gearmand"
-VERSION="2.2.0"
-HOMEPAGE="http://gearman.org/"
-DOWNLOAD="https://github.com/gearman/gearmand/releases/download/2.2.0/gearmand-2.2.0.tar.gz"
-MD5SUM="faa0fa8f3d12e35a0e75ab2a89fc5f5c"
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"

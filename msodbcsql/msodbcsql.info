@@ -1,8 +1,0 @@
-PRGNAM="msodbcsql"
-VERSION="18.7.2.1"
-HOMEPAGE="https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017"
-DOWNLOAD="https://packages.microsoft.com/debian/13/prod/pool/main/m/msodbcsql18/msodbcsql18_18.7.2.1-1_amd64.deb"
-MD5SUM="5fe35977a189cbf9b2396d3e89017da6"
-REQUIRES="unixODBC"
-MAINTAINER="MiRacLe.RPZ"
-EMAIL="miracle@rpz.name"
