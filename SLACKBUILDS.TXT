@@ -141,6 +141,17 @@ SLACKBUILD MD5SUM_x86_64:
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  heavy (machine-wide semaphore for heavy commands)
 
+SLACKBUILD NAME: kmux
+SLACKBUILD LOCATION: ./kmux
+SLACKBUILD FILES: doinst.sh kmux.SlackBuild kmux.info slack-desc
+SLACKBUILD VERSION: 0.1.0_alpha2
+SLACKBUILD DOWNLOAD: https://github.com/vityas-off/kmux/archive/83e18ba9df4e3c0d482e1542687a5326d850bcde.tar.gz
+SLACKBUILD DOWNLOAD_x86_64: 
+SLACKBUILD MD5SUM: 14e88f46595e23444d45674440be64cd
+SLACKBUILD MD5SUM_x86_64: 
+SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
+SLACKBUILD SHORT DESCRIPTION:  kmux (KDE terminal with project workspaces)
+
 SLACKBUILD NAME: limux
 SLACKBUILD LOCATION: ./limux
 SLACKBUILD FILES: doinst.sh limux.SlackBuild limux.info slack-desc slack-required

@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.  Line
+# up the first '|' above the ':' following the base package name, and the '|'
+# on the right side marks the last column you can put a character in.  You must
+# make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':'.
+
+    |-----handy-ruler------------------------------------------------------|
+kmux: kmux (KDE terminal with project workspaces)
+kmux:
+kmux: Kmux is a terminal for KDE Plasma that groups terminals by project.
+kmux: It is a fork of Konsole with a cmux-inspired project rail. Each
+kmux: project keeps its own tabs and split views. Switching projects never
+kmux: stops a running session. Agent status can be shown on projects and
+kmux: tabs. Kmux installs next to Konsole without conflicts.
+kmux:
+kmux:
+kmux: Homepage: https://github.com/vityas-off/kmux
+kmux:

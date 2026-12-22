@@ -1,0 +1,180 @@
+#!/bin/sh
+
+# Slackware build script for kmux
+
+# Copyright 2026 MiRacLe.RPZ <miracle@rpz.name>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+# THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+# EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+# OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+# ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+PRGNAM=kmux
+PKGNAM=${PKGNAM:-$(basename $0 .SlackBuild)}
+
+if [ "x${VERSION}" == "x" ]; then
+  INFOFILE="$(pwd)/${PKGNAM}.info"
+  if [ -f $INFOFILE ]; then
+    source $INFOFILE
+  fi
+fi
+
+VERSION=${VERSION:-0.1.0_alpha2}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_rpz}
+PKGTYPE=${PKGTYPE:-txz}
+
+# Upstream has no release tag yet. Pin a master snapshot of 0.1.0-alpha.2.
+COMMIT=${COMMIT:-83e18ba9df4e3c0d482e1542687a5326d850bcde}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+if [ "$ARCH" = "i586" ]; then
+  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+  LIBDIRSUFFIX=""
+elif [ "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
+  LIBDIRSUFFIX=""
+elif [ "$ARCH" = "x86_64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
+else
+  SLKCFLAGS="-O2"
+  LIBDIRSUFFIX=""
+fi
+
+CWD=$(pwd)
+TMP=${TMP:-/tmp/rpz}
+PKG=$TMP/package-$PKGNAM
+OUTPUT=${OUTPUT:-/tmp}
+NUMJOBS=${NUMJOBS:-$(( $(getconf _NPROCESSORS_ONLN) + 1 ))}
+
+SRCURL=${DOWNLOAD:-https://github.com/vityas-off/kmux/archive/${COMMIT}.tar.gz}
+SOURCE="${CWD}/$(basename $SRCURL)"
+if [ ! -e $SOURCE ]; then
+  SOURCE="${CWD}/kmux-${COMMIT}.tar.gz"
+fi
+if [ ! -e $SOURCE ]; then
+  SOURCE="${CWD}/kmux-${VERSION}.tar.gz"
+fi
+
+check_installed() {
+    PACKAGE=${1}
+    ls -1 /var/log/packages | grep "^${PACKAGE}-[^-]*-[^-]*-[^-]*$" >/dev/null 2>&1
+    return $?
+}
+
+if [ -e $CWD/slack-required ]; then
+    for REQ in `cat $CWD/slack-required|cut -f 1 -d " "`;do
+        check_installed "$REQ" || {
+           echo "${0##*/}: Required package '$REQ' not installed."
+           exit 1
+       }
+    done
+fi
+
+if [ -e $CWD/slack-conflicts ]; then
+    for REQ in `cat $CWD/slack-conflicts|cut -f 1 -d " "`;do
+        ! check_installed "$REQ" || {
+           echo "${0##*/}: Conflict package '$REQ' was installed."
+           exit 1
+       }
+    done
+fi
+
+if [ ! -e $SOURCE ]; then
+   SOURCE="${CWD}/$(basename $SRCURL)"
+   echo "Downloading '$(basename ${SOURCE})'."
+   wget --no-check-certificate -nv -T 30 -O "${SOURCE}" "${SRCURL}" || true
+   if [ $? -ne 0 -o ! -s "${SOURCE}" ]; then
+      echo "Downloading '$(basename ${SOURCE})' failed... aborting the build."
+      mv -f "${SOURCE}" "${SOURCE}.FAIL"
+      exit 1
+   fi
+fi
+
+set -e
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$COMMIT $PRGNAM-$VERSION
+tar xvf $SOURCE
+if [ -d $PRGNAM-$COMMIT ]; then
+  cd $PRGNAM-$COMMIT
+elif [ -d $PRGNAM-$VERSION ]; then
+  cd $PRGNAM-$VERSION
+else
+  cd $PRGNAM-*
+fi
+
+chown -R root:root .
+find -L . \
+ \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
+  -o -perm 511 \) -exec chmod 755 {} \; -o \
+ \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
+  -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
+
+mkdir -p build
+cd build
+cmake \
+  -DCMAKE_C_FLAGS:STRING="$SLKCFLAGS" \
+  -DCMAKE_CXX_FLAGS:STRING="$SLKCFLAGS" \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DKDE_INSTALL_LIBDIR=lib${LIBDIRSUFFIX} \
+  -DKDE_INSTALL_MANDIR=/usr/man \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_TESTING=OFF \
+  -DWITH_KAPSULE=OFF \
+  -DWITH_LIBSSH=ON \
+  ..
+cmake --build . --parallel $NUMJOBS
+DESTDIR=$PKG cmake --install .
+
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
+
+if [ -d $PKG/usr/man ]; then
+  find $PKG/usr/man -type f -exec gzip -9 {} \;
+  for i in $( find $PKG/usr/man -type l ) ; do ln -s $( readlink $i ).gz $i.gz ; rm $i ; done
+fi
+
+mkdir -p $PKG/usr/doc/$PKGNAM-$VERSION
+cp -a \
+  ../README.md ../BUILD.md ../CHANGELOG.md ../COPYING ../COPYING.LIB ../COPYING.DOC \
+  $PKG/usr/doc/$PKGNAM-$VERSION 2>/dev/null || true
+if [ -d ../LICENSES ]; then
+  cp -a ../LICENSES $PKG/usr/doc/$PKGNAM-$VERSION
+fi
+if [ -f ../doc/user-guide.md ]; then
+  cp -a ../doc/user-guide.md $PKG/usr/doc/$PKGNAM-$VERSION
+fi
+
+mkdir -p $PKG/usr/doc/$PKGNAM-$VERSION/SlackBuild
+cp -a $CWD/$PKGNAM.SlackBuild $CWD/slack-* $CWD/doinst.sh \
+  $PKG/usr/doc/$PKGNAM-$VERSION/SlackBuild
+
+mkdir -p $PKG/install
+cp -a $CWD/slack-desc $CWD/doinst.sh $PKG/install
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PKGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE
