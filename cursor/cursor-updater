@@ -5,7 +5,7 @@ case "$(uname -m)" in
   *) echo "Package for $(uname -m) architecture is not available." ; exit 1 ;;
 esac
 
-CHANNEL=${CHANNEL:-3.33}
+CHANNEL=${CHANNEL:-3.35}
 LATEST=$(curl -sI "https://api2.cursor.sh/updates/download/golden/linux-x64-deb/cursor/${CHANNEL}" \
   | tr -d '\r' \
   | awk 'tolower($1)=="location:"{print $2}' \

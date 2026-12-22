@@ -1,17 +1,17 @@
 SLACKBUILD NAME: adguardvpn-cli
 SLACKBUILD LOCATION: ./adguardvpn-cli
-SLACKBUILD FILES: adguardvpn-cli.info adguardvpn-cli.SlackBuild slack-desc
-SLACKBUILD VERSION: 1.8.3
-SLACKBUILD DOWNLOAD: https://github.com/AdguardTeam/AdGuardVPNCLI/releases/download/v1.8.3-release/adguardvpn-cli-1.8.3-linux-x86_64.tar.gz
+SLACKBUILD FILES: adguardvpn-cli.SlackBuild adguardvpn-cli.info slack-desc
+SLACKBUILD VERSION: 1.9.3
+SLACKBUILD DOWNLOAD: https://github.com/AdguardTeam/AdGuardVPNCLI/releases/download/v1.9.3-release/adguardvpn-cli-1.9.3-linux-x86_64.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: e16053386149ef823d2b8ce4cec2f9bb
+SLACKBUILD MD5SUM: e3257835c197634b16e502494681f18f
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  adguardvpn-cli (AdGuard VPN command-line client)
 
 SLACKBUILD NAME: adguardvpn-gui
 SLACKBUILD LOCATION: ./adguardvpn-gui
-SLACKBUILD FILES: 10-adguardvpn.rules adguardvpn-gui.info adguardvpn-gui.SlackBuild doinst.sh org.kde.plasma.adguardvpn.policy slack-desc slack-required sudoers.adguardvpn
+SLACKBUILD FILES: 10-adguardvpn.rules adguardvpn-gui.SlackBuild adguardvpn-gui.info doinst.sh org.kde.plasma.adguardvpn.policy slack-desc slack-required sudoers.adguardvpn
 SLACKBUILD VERSION: 1.0.0
 SLACKBUILD DOWNLOAD: https://github.com/ineedmypills/adguardvpn-gui/archive/v1.0.0/adguardvpn-gui-1.0.0.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -22,7 +22,7 @@ SLACKBUILD SHORT DESCRIPTION:  adguardvpn-gui (AdGuard VPN GUI client for Linux)
 
 SLACKBUILD NAME: ansible
 SLACKBUILD LOCATION: ./ansible
-SLACKBUILD FILES: ansible.info ansible.SlackBuild doinst.sh slack-desc slack-required
+SLACKBUILD FILES: ansible.SlackBuild ansible.info doinst.sh slack-desc slack-required
 SLACKBUILD VERSION: 1.5.4
 SLACKBUILD DOWNLOAD: https://github.com/ansible/ansible/archive/v1.5.4.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -33,7 +33,7 @@ SLACKBUILD SHORT DESCRIPTION:  Ansible (a ssh-based config management framework)
 
 SLACKBUILD NAME: azuredatastudio
 SLACKBUILD LOCATION: ./azuredatastudio
-SLACKBUILD FILES: azuredatastudio.info azuredatastudio.SlackBuild slack-desc
+SLACKBUILD FILES: azuredatastudio.SlackBuild azuredatastudio.info slack-desc
 SLACKBUILD VERSION: 1.52.0
 SLACKBUILD DOWNLOAD: https://github.com/microsoft/azuredatastudio/releases/download/final/azuredatastudio-linux-1.52.0.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -42,64 +42,64 @@ SLACKBUILD MD5SUM_x86_64:
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  Azure Data Studio is a data management tool that enables you to work 
 
-SLACKBUILD NAME: charles5
-SLACKBUILD LOCATION: ./charles5
-SLACKBUILD FILES: charles5.info charles5.SlackBuild doinst.sh slack-desc
-SLACKBUILD VERSION: 5.2.3
-SLACKBUILD DOWNLOAD: https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy5/charles-proxy5_5.2.3_amd64.deb
-SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 5f6ca06a3d5c1096c1ea39b2aa90b812
-SLACKBUILD MD5SUM_x86_64: 
-SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
-SLACKBUILD SHORT DESCRIPTION:  charles5 (Web debugging proxy)
-
 SLACKBUILD NAME: charles
 SLACKBUILD LOCATION: ./charles
-SLACKBUILD FILES: charles.info charles.SlackBuild slack-desc
-SLACKBUILD VERSION: 4.6.7
-SLACKBUILD DOWNLOAD: https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy/charles-proxy_4.6.7_amd64.deb
+SLACKBUILD FILES: charles.SlackBuild charles.info slack-desc
+SLACKBUILD VERSION: 4.6.8
+SLACKBUILD DOWNLOAD: https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy/charles-proxy_4.6.8_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 0cc7549e4121c22b63aa7b7ca54ed1d0
+SLACKBUILD MD5SUM: 78a169be0c470decf2a5f2ea72e1d996
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  Web debugging proxy application (Built using the deb package)
 
+SLACKBUILD NAME: charles5
+SLACKBUILD LOCATION: ./charles5
+SLACKBUILD FILES: charles5.SlackBuild charles5.info doinst.sh slack-desc
+SLACKBUILD VERSION: 5.2.4
+SLACKBUILD DOWNLOAD: https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy5/charles-proxy5_5.2.4_amd64.deb
+SLACKBUILD DOWNLOAD_x86_64: 
+SLACKBUILD MD5SUM: 8b1a61387e6f5295d107c28f5baf17c2
+SLACKBUILD MD5SUM_x86_64: 
+SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
+SLACKBUILD SHORT DESCRIPTION:  charles5 (Web debugging proxy)
+
 SLACKBUILD NAME: cursor
 SLACKBUILD LOCATION: ./cursor
-SLACKBUILD FILES: cursor.info cursor.SlackBuild cursor-updater doinst.sh slack-desc
-SLACKBUILD VERSION: 3.33.38
-SLACKBUILD DOWNLOAD: https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/linux/x64/deb/amd64/deb/cursor_3.33.38_amd64.deb
+SLACKBUILD FILES: cursor-updater cursor.SlackBuild cursor.info doinst.sh slack-desc
+SLACKBUILD VERSION: 3.35.11
+SLACKBUILD DOWNLOAD: https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/linux/x64/deb/amd64/deb/cursor_3.35.11_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: a7914849e863af6c7d2bfd344892778b
+SLACKBUILD MD5SUM: 8d98fb0e93e9357a424bf4a910736f00
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  cursor (The AI Code Editor)
 
 SLACKBUILD NAME: davmail
 SLACKBUILD LOCATION: ./davmail
-SLACKBUILD FILES: davmail.desktop davmail.info davmail.sh davmail.SlackBuild doinst.sh slack-desc
-SLACKBUILD VERSION: 7.1.0
-SLACKBUILD DOWNLOAD: https://sourceforge.net/projects/davmail/files/davmail/7.1.0/davmail-7.1.0-4498.zip
+SLACKBUILD FILES: davmail.SlackBuild davmail.desktop davmail.info davmail.sh doinst.sh slack-desc
+SLACKBUILD VERSION: 7.2.0
+SLACKBUILD DOWNLOAD: https://sourceforge.net/projects/davmail/files/davmail/7.2.0/davmail-7.2.0-4610.zip
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: f06562115cb76a934f7418613b749e97
+SLACKBUILD MD5SUM: 6f508a748313d76b069e522c139a0c6a
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  DavMail is a POP/IMAP/SMTP/Caldav/Carddav/LDAP Exchange gateway
 
 SLACKBUILD NAME: derper
 SLACKBUILD LOCATION: ./derper
-SLACKBUILD FILES: derper.conf derper.info derper.SlackBuild doinst.sh rc.derper slack-desc
-SLACKBUILD VERSION: 1.106.5
-SLACKBUILD DOWNLOAD: https://github.com/tailscale/tailscale/archive/refs/tags/v1.106.5.tar.gz
+SLACKBUILD FILES: derper.SlackBuild derper.conf derper.info doinst.sh rc.derper slack-desc
+SLACKBUILD VERSION: 1.106.7
+SLACKBUILD DOWNLOAD: https://github.com/tailscale/tailscale/archive/refs/tags/v1.106.7.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: f899871f33e0ebf94b5eda7a4ec3392a
+SLACKBUILD MD5SUM: 7f8b2c1f0c37070f0c6b8d55cb45aab0
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  derper (Tailscale DERP relay server)
 
 SLACKBUILD NAME: eyefi-config
 SLACKBUILD LOCATION: ./eyefi-config
-SLACKBUILD FILES: eyefi-config.info eyefi-config.SlackBuild slack-desc
+SLACKBUILD FILES: eyefi-config.SlackBuild eyefi-config.info slack-desc
 SLACKBUILD VERSION: 013
 SLACKBUILD DOWNLOAD: https://github.com/hansendc/eyefi-config/archive/eyefi-config-013.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -110,7 +110,7 @@ SLACKBUILD SHORT DESCRIPTION:  Eye-Fi Configuration Tool
 
 SLACKBUILD NAME: figma-linux
 SLACKBUILD LOCATION: ./figma-linux
-SLACKBUILD FILES: figma-linux.info figma-linux.SlackBuild slack-desc
+SLACKBUILD FILES: figma-linux.SlackBuild figma-linux.info slack-desc
 SLACKBUILD VERSION: 0.11.5
 SLACKBUILD DOWNLOAD: https://github.com/Figma-Linux/figma-linux/releases/download/v0.11.5/figma-linux_0.11.5_linux_amd64.zip
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -121,18 +121,18 @@ SLACKBUILD SHORT DESCRIPTION:  The collaborative interface design tool.
 
 SLACKBUILD NAME: freetds
 SLACKBUILD LOCATION: ./freetds
-SLACKBUILD FILES: doinst.sh freetds.info freetds.SlackBuild slack-desc
-SLACKBUILD VERSION: 1.6.3
-SLACKBUILD DOWNLOAD: https://www.freetds.org/files/stable/freetds-1.6.3.tar.gz
+SLACKBUILD FILES: doinst.sh freetds.SlackBuild freetds.info slack-desc
+SLACKBUILD VERSION: 1.6.5
+SLACKBUILD DOWNLOAD: https://github.com/FreeTDS/freetds/releases/download/v1.6.5/freetds-1.6.5.tar.bz2
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 989d0563303288dfdb3e21a68655cc01
+SLACKBUILD MD5SUM: a37500b3e9e944c0b759436aec2033b4
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  FreeTDS (free implementation of the Tabular Data Stream protocol)
 
 SLACKBUILD NAME: gearmand
 SLACKBUILD LOCATION: ./gearmand
-SLACKBUILD FILES: doinst.sh gearmand.info gearmand.SlackBuild rc.gearmand slack-desc slack-required
+SLACKBUILD FILES: doinst.sh gearmand.SlackBuild gearmand.info rc.gearmand slack-desc slack-required
 SLACKBUILD VERSION: 2.2.0
 SLACKBUILD DOWNLOAD: https://github.com/gearman/gearmand/releases/download/2.2.0/gearmand-2.2.0.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -143,29 +143,29 @@ SLACKBUILD SHORT DESCRIPTION:  Gearman(A framework to farm out work)
 
 SLACKBUILD NAME: google-chrome
 SLACKBUILD LOCATION: ./google-chrome
-SLACKBUILD FILES: doinst.sh google-chrome.info google-chrome.SlackBuild google-chrome-updater slack-desc
-SLACKBUILD VERSION: 159.0.8154.58
-SLACKBUILD DOWNLOAD: https://dl.google.com/linux/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.58-1_amd64.deb
+SLACKBUILD FILES: doinst.sh google-chrome-updater google-chrome.SlackBuild google-chrome.info slack-desc
+SLACKBUILD VERSION: 159.0.8154.112
+SLACKBUILD DOWNLOAD: https://dl.google.com/linux/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.112-1_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 438a3cb8b4e4b761a8994f75fb8d3fae
+SLACKBUILD MD5SUM: 10d3405ee17558e26dfb9a34fb841530
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  google-chrome (Google Chrome web browser)
 
 SLACKBUILD NAME: grok-bot
 SLACKBUILD LOCATION: ./grok-bot
-SLACKBUILD FILES: doinst.sh grok-bot.info grok-bot.SlackBuild grok-bot-updater slack-desc
-SLACKBUILD VERSION: 1.11.1
-SLACKBUILD DOWNLOAD: https://downloads.cursor.com/grokbot/stable/67ecf8bbbfe86f0920c3e9f52850c082312efed2/linux/x64/grok-bot_1.11.1_amd64.deb
+SLACKBUILD FILES: doinst.sh grok-bot-updater grok-bot.SlackBuild grok-bot.info slack-desc
+SLACKBUILD VERSION: 1.14.0
+SLACKBUILD DOWNLOAD: https://downloads.cursor.com/grokbot/stable/ca06e62d39cec89bf1a79e14035cdf8ff12a959e/linux/x64/grok-bot_1.14.0_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: bc51d0afb7fb9bc3de6265fd20fc9a20
+SLACKBUILD MD5SUM: 6c577363b4690dee3de5036dfcce7ee1
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  grok-bot (Grok Bot desktop agent)
 
 SLACKBUILD NAME: heavy
 SLACKBUILD LOCATION: ./heavy
-SLACKBUILD FILES: doinst.sh heavy.info heavy.SlackBuild heavy-updater slack-desc
+SLACKBUILD FILES: doinst.sh heavy-updater heavy.SlackBuild heavy.info slack-desc
 SLACKBUILD VERSION: 0.1.2
 SLACKBUILD DOWNLOAD: https://github.com/mokevnin/heavy/releases/download/v0.1.2/heavy-x86_64-unknown-linux-gnu.tar.xz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -176,7 +176,7 @@ SLACKBUILD SHORT DESCRIPTION:  heavy (machine-wide semaphore for heavy commands)
 
 SLACKBUILD NAME: jsl
 SLACKBUILD LOCATION: ./jsl
-SLACKBUILD FILES: jsl.info js-lint jsl.SlackBuild slack-desc
+SLACKBUILD FILES: js-lint jsl.SlackBuild jsl.info slack-desc
 SLACKBUILD VERSION: 0.3.0
 SLACKBUILD DOWNLOAD: https://sourceforge.net/code-snapshots/svn/j/ja/javascriptlint/code/javascriptlint-code-r387-tags-0.3.0-src.zip
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -187,7 +187,7 @@ SLACKBUILD SHORT DESCRIPTION:  JavaScript Lint
 
 SLACKBUILD NAME: limux
 SLACKBUILD LOCATION: ./limux
-SLACKBUILD FILES: doinst.sh limux.info limux.SlackBuild slack-desc slack-required
+SLACKBUILD FILES: doinst.sh limux.SlackBuild limux.info slack-desc slack-required
 SLACKBUILD VERSION: 0.1.38
 SLACKBUILD DOWNLOAD: https://github.com/am-will/limux/releases/download/v0.1.38/limux-0.1.38-linux-x86_64.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -198,18 +198,18 @@ SLACKBUILD SHORT DESCRIPTION:  limux (GPU-accelerated terminal multiplexer)
 
 SLACKBUILD NAME: mailspring
 SLACKBUILD LOCATION: ./mailspring
-SLACKBUILD FILES: doinst.sh mailspring.info mailspring.SlackBuild README slack-desc
-SLACKBUILD VERSION: 1.26.2
+SLACKBUILD FILES: README doinst.sh mailspring.SlackBuild mailspring.info slack-desc
+SLACKBUILD VERSION: 2.0.2
 SLACKBUILD DOWNLOAD: UNSUPPORTED
-SLACKBUILD DOWNLOAD_x86_64: https://github.com/Foundry376/Mailspring/releases/download/1.26.2/mailspring-1.26.2-amd64.deb
+SLACKBUILD DOWNLOAD_x86_64: https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-amd64.deb
 SLACKBUILD MD5SUM: 
-SLACKBUILD MD5SUM_x86_64: a6762627a7b896c7e97c1b09e43ac1e4
+SLACKBUILD MD5SUM_x86_64: eedc6b77fd3ff37e574426e6fecc9e3f
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  mailspring (a beautiful, fast and maintained fork of Nylas Mail)
 
 SLACKBUILD NAME: mkcert
 SLACKBUILD LOCATION: ./mkcert
-SLACKBUILD FILES: doinst.sh mkcert.info mkcert.SlackBuild slack-desc
+SLACKBUILD FILES: doinst.sh mkcert.SlackBuild mkcert.info slack-desc
 SLACKBUILD VERSION: 1.4.4
 SLACKBUILD DOWNLOAD: https://github.com/FiloSottile/mkcert/releases/download/v1.4.4/mkcert-v1.4.4-linux-amd64
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -220,7 +220,7 @@ SLACKBUILD SHORT DESCRIPTION:  simple tool for making locally-trusted developmen
 
 SLACKBUILD NAME: monit
 SLACKBUILD LOCATION: ./monit
-SLACKBUILD FILES: doinst.sh monit.info monit.SlackBuild rc.monit slack-desc
+SLACKBUILD FILES: doinst.sh monit.SlackBuild monit.info rc.monit slack-desc
 SLACKBUILD VERSION: 6.1.0
 SLACKBUILD DOWNLOAD: https://mmonit.com/monit/dist/monit-6.1.0.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -231,11 +231,11 @@ SLACKBUILD SHORT DESCRIPTION:  monit (Unix System Management)
 
 SLACKBUILD NAME: msodbcsql
 SLACKBUILD LOCATION: ./msodbcsql
-SLACKBUILD FILES: doinst.sh msodbcsql.info msodbcsql.SlackBuild slack-desc slack-required
-SLACKBUILD VERSION: 18.7.1.1
-SLACKBUILD DOWNLOAD: https://packages.microsoft.com/debian/13/prod/pool/main/m/msodbcsql18/msodbcsql18_18.7.1.1-1_amd64.deb
+SLACKBUILD FILES: doinst.sh msodbcsql.SlackBuild msodbcsql.info slack-desc slack-required
+SLACKBUILD VERSION: 18.7.2.1
+SLACKBUILD DOWNLOAD: https://packages.microsoft.com/debian/13/prod/pool/main/m/msodbcsql18/msodbcsql18_18.7.2.1-1_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 283ee086ce36ade28edfb8e7b06881be
+SLACKBUILD MD5SUM: 5fe35977a189cbf9b2396d3e89017da6
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD REQUIRES: unixODBC
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
@@ -243,7 +243,7 @@ SLACKBUILD SHORT DESCRIPTION:  Microsoft ODBC Driver 17 for SQL Server
 
 SLACKBUILD NAME: msvistawebfonts
 SLACKBUILD LOCATION: ./msvistawebfonts
-SLACKBUILD FILES: doinst.sh msvistawebfonts.info msvistawebfonts.SlackBuild slack-desc slack-required
+SLACKBUILD FILES: doinst.sh msvistawebfonts.SlackBuild msvistawebfonts.info slack-desc slack-required
 SLACKBUILD VERSION: 0.0.4
 SLACKBUILD DOWNLOAD: https://web.archive.org/web/20171225132744/http://download.microsoft.com/download/f/5/a/f5a3df76-d856-4a61-a6bd-722f52a5be26/PowerPointViewer.exe
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -255,7 +255,7 @@ SLACKBUILD SHORT DESCRIPTION:  msvistawebfonts
 
 SLACKBUILD NAME: nginx-work
 SLACKBUILD LOCATION: ./nginx-work
-SLACKBUILD FILES: doinst.sh monit.nginx nginx.conf nginx.logrotate nginx-work.info nginx-work.SlackBuild rc.nginx slack-conflicts slack-desc slack-required
+SLACKBUILD FILES: doinst.sh monit.nginx nginx-work.SlackBuild nginx-work.info nginx.conf nginx.logrotate rc.nginx slack-conflicts slack-desc slack-required
 SLACKBUILD VERSION: 1.25.3
 SLACKBUILD DOWNLOAD: https://nginx.org/download/nginx-1.25.3.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -266,18 +266,18 @@ SLACKBUILD SHORT DESCRIPTION:  nginx (http/imap/pop3 proxy)
 
 SLACKBUILD NAME: opencode-desktop
 SLACKBUILD LOCATION: ./opencode-desktop
-SLACKBUILD FILES: doinst.sh opencode-desktop.info opencode-desktop.SlackBuild opencode-desktop-updater slack-desc
-SLACKBUILD VERSION: 1.19.6
-SLACKBUILD DOWNLOAD: https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-desktop-linux-amd64.deb
+SLACKBUILD FILES: doinst.sh opencode-desktop-updater opencode-desktop.SlackBuild opencode-desktop.info slack-desc
+SLACKBUILD VERSION: 2.6.5
+SLACKBUILD DOWNLOAD: https://github.com/anomalyco/opencode/releases/download/v2.6.5/opencode-desktop-linux-amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 92dd1c92b9a44186b4ee01257183aa47
+SLACKBUILD MD5SUM: 492b2d207ba8c82361d9b9fa5a8e5d53
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  opencode-desktop (Open source AI coding agent)
 
 SLACKBUILD NAME: openvpn-pkcs11
 SLACKBUILD LOCATION: ./openvpn-pkcs11
-SLACKBUILD FILES: doinst.sh openssl_tpm.cnf openvpn-pkcs11.info openvpn-pkcs11.SlackBuild openvpn-wrapper.sh rc.openvpn README slack-desc slackware.conf wrapper-plan.md
+SLACKBUILD FILES: README doinst.sh openssl_tpm.cnf openvpn-pkcs11.SlackBuild openvpn-pkcs11.info openvpn-wrapper.sh rc.openvpn slack-desc slackware.conf
 SLACKBUILD VERSION: 2.7.10
 SLACKBUILD DOWNLOAD: https://github.com/OpenVPN/openvpn/releases/download/v2.7.10/openvpn-2.7.10.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -288,7 +288,7 @@ SLACKBUILD SHORT DESCRIPTION:  openvpn (secure IP tunnel daemon)
 
 SLACKBUILD NAME: orca
 SLACKBUILD LOCATION: ./orca
-SLACKBUILD FILES: doinst.sh orca.info orca.SlackBuild orca-updater slack-desc
+SLACKBUILD FILES: doinst.sh orca-updater orca.SlackBuild orca.info slack-desc
 SLACKBUILD VERSION: 1.4.318
 SLACKBUILD DOWNLOAD: https://github.com/stablyai/orca/releases/download/v1.4.318/orca-ide_1.4.318_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -299,7 +299,7 @@ SLACKBUILD SHORT DESCRIPTION:  orca (Stably AI agent IDE)
 
 SLACKBUILD NAME: pachca
 SLACKBUILD LOCATION: ./pachca
-SLACKBUILD FILES: doinst.sh pachca.info pachca.SlackBuild pachca-updater slack-desc x64
+SLACKBUILD FILES: doinst.sh pachca-updater pachca.SlackBuild pachca.info slack-desc
 SLACKBUILD VERSION: 2.13.0
 SLACKBUILD DOWNLOAD: https://desktop.pachca.com/linux/deb/x64
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -310,7 +310,7 @@ SLACKBUILD SHORT DESCRIPTION:  pachca (instant messenger)
 
 SLACKBUILD NAME: pdns-recursor
 SLACKBUILD LOCATION: ./pdns-recursor
-SLACKBUILD FILES: doinst.sh pdns-recursor.info pdns-recursor.SlackBuild rc.pdns-recursor slack-desc
+SLACKBUILD FILES: doinst.sh pdns-recursor.SlackBuild pdns-recursor.info rc.pdns-recursor slack-desc
 SLACKBUILD VERSION: 5.4.9
 SLACKBUILD DOWNLOAD: https://downloads.powerdns.com/releases/pdns-recursor-5.4.9.tar.xz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -322,18 +322,18 @@ SLACKBUILD SHORT DESCRIPTION:  pdns-recursor (high-performance recursive nameser
 
 SLACKBUILD NAME: php-apcu
 SLACKBUILD LOCATION: ./php-apcu
-SLACKBUILD FILES: apcu.ini doinst.sh php-apcu.info php-apcu.SlackBuild slack-conflicts slack-desc slack-required
-SLACKBUILD VERSION: 5.1.28
-SLACKBUILD DOWNLOAD: https://pecl.php.net/get/apcu-5.1.28.tgz
+SLACKBUILD FILES: apcu.ini doinst.sh php-apcu.SlackBuild php-apcu.info slack-conflicts slack-desc slack-required
+SLACKBUILD VERSION: 5.2.0
+SLACKBUILD DOWNLOAD: https://pecl.php.net/get/apcu-5.2.0.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 69e2063b28725aca0ce6cac087a5d2bc
+SLACKBUILD MD5SUM: d20deede4877ad7f40dd47ba233e6c7c
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  php-apcu (Advanced PHP Cache)
 
 SLACKBUILD NAME: php-gearman
 SLACKBUILD LOCATION: ./php-gearman
-SLACKBUILD FILES: doinst.sh gearman.ini php-gearman.info php-gearman.SlackBuild slack-desc slack-required
+SLACKBUILD FILES: doinst.sh gearman.ini php-gearman.SlackBuild php-gearman.info slack-desc slack-required
 SLACKBUILD VERSION: 2.2.1
 SLACKBUILD DOWNLOAD: https://pecl.php.net/get/gearman-2.2.1.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -344,7 +344,7 @@ SLACKBUILD SHORT DESCRIPTION:  The Gearman PHP Extension provides a wrapper to l
 
 SLACKBUILD NAME: php-memcache
 SLACKBUILD LOCATION: ./php-memcache
-SLACKBUILD FILES: doinst.sh memcache.ini php-memcache.info php-memcache.SlackBuild slack-desc slack-required
+SLACKBUILD FILES: doinst.sh memcache.ini php-memcache.SlackBuild php-memcache.info slack-desc slack-required
 SLACKBUILD VERSION: 8.2
 SLACKBUILD DOWNLOAD: https://pecl.php.net/get/memcache-8.2.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -355,7 +355,7 @@ SLACKBUILD SHORT DESCRIPTION:  php-memcache
 
 SLACKBUILD NAME: php-pdo-sqlsrv
 SLACKBUILD LOCATION: ./php-pdo-sqlsrv
-SLACKBUILD FILES: doinst.sh pdo-sqlsrv.ini php-pdo-sqlsrv.info php-pdo-sqlsrv.SlackBuild slack-desc slack-required
+SLACKBUILD FILES: doinst.sh pdo-sqlsrv.ini php-pdo-sqlsrv.SlackBuild php-pdo-sqlsrv.info slack-desc slack-required
 SLACKBUILD VERSION: 5.13.3
 SLACKBUILD DOWNLOAD: https://pecl.php.net/get/pdo_sqlsrv-5.13.3.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -367,7 +367,7 @@ SLACKBUILD SHORT DESCRIPTION:  php-pdo-sqlsrv (binding for msodbcsqlrv)
 
 SLACKBUILD NAME: php-readline
 SLACKBUILD LOCATION: ./php-readline
-SLACKBUILD FILES: doinst.sh php-readline.info php-readline.SlackBuild readline.ini slack-desc slack-required
+SLACKBUILD FILES: doinst.sh php-readline.SlackBuild php-readline.info readline.ini slack-desc slack-required
 SLACKBUILD VERSION: 7.2.0
 SLACKBUILD DOWNLOAD: http://www.php.net/distributions/php-7.2.0.tar.bz2
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -378,7 +378,7 @@ SLACKBUILD SHORT DESCRIPTION:  php-readline
 
 SLACKBUILD NAME: php-redis
 SLACKBUILD LOCATION: ./php-redis
-SLACKBUILD FILES: doinst.sh php-redis.info php-redis.SlackBuild redis.ini slack-desc slack-required
+SLACKBUILD FILES: doinst.sh php-redis.SlackBuild php-redis.info redis.ini slack-desc slack-required
 SLACKBUILD VERSION: 6.3.0
 SLACKBUILD DOWNLOAD: https://pecl.php.net/get/redis-6.3.0.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -389,7 +389,7 @@ SLACKBUILD SHORT DESCRIPTION:  php-redis
 
 SLACKBUILD NAME: php-sqlsrv
 SLACKBUILD LOCATION: ./php-sqlsrv
-SLACKBUILD FILES: doinst.sh php-sqlsrv.info php-sqlsrv.SlackBuild slack-desc slack-required sqlsrv.ini
+SLACKBUILD FILES: doinst.sh php-sqlsrv.SlackBuild php-sqlsrv.info slack-desc slack-required sqlsrv.ini
 SLACKBUILD VERSION: 5.13.3
 SLACKBUILD DOWNLOAD: https://pecl.php.net/get/sqlsrv-5.13.3.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -399,20 +399,9 @@ SLACKBUILD REQUIRES: msodbcsql
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  php-sqlsrv (binding for msodbcsqlrv)
 
-SLACKBUILD NAME: phpstorm
-SLACKBUILD LOCATION: ./phpstorm
-SLACKBUILD FILES: phpstorm.info phpstorm.SlackBuild slack-desc
-SLACKBUILD VERSION: 231.9423.7
-SLACKBUILD DOWNLOAD: https://download.jetbrains.com/webide/PhpStorm-2023.1.6.tar.gz
-SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: f21a04aee5e9a624cb2a1ebbee425fed
-SLACKBUILD MD5SUM_x86_64: 
-SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
-SLACKBUILD SHORT DESCRIPTION:  PhpIDE based on JetBrain's IDEA
-
 SLACKBUILD NAME: php-xdebug
 SLACKBUILD LOCATION: ./php-xdebug
-SLACKBUILD FILES: doinst.sh php-xdebug.info php-xdebug.SlackBuild slack-desc slack-required xdebug.ini
+SLACKBUILD FILES: doinst.sh php-xdebug.SlackBuild php-xdebug.info slack-desc slack-required xdebug.ini
 SLACKBUILD VERSION: 3.5.3
 SLACKBUILD DOWNLOAD: https://pecl.php.net/get/xdebug-3.5.3.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -421,9 +410,20 @@ SLACKBUILD MD5SUM_x86_64:
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  php-xdebug
 
+SLACKBUILD NAME: phpstorm
+SLACKBUILD LOCATION: ./phpstorm
+SLACKBUILD FILES: phpstorm.SlackBuild phpstorm.info slack-desc
+SLACKBUILD VERSION: 231.9423.7
+SLACKBUILD DOWNLOAD: https://download.jetbrains.com/webide/PhpStorm-2023.1.6.tar.gz
+SLACKBUILD DOWNLOAD_x86_64: 
+SLACKBUILD MD5SUM: f21a04aee5e9a624cb2a1ebbee425fed
+SLACKBUILD MD5SUM_x86_64: 
+SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
+SLACKBUILD SHORT DESCRIPTION:  PhpIDE based on JetBrain's IDEA
+
 SLACKBUILD NAME: pkcs11-helper
 SLACKBUILD LOCATION: ./pkcs11-helper
-SLACKBUILD FILES: pkcs11-helper.info pkcs11-helper.SlackBuild slack-desc
+SLACKBUILD FILES: pkcs11-helper.SlackBuild pkcs11-helper.info slack-desc
 SLACKBUILD VERSION: 1.31.0
 SLACKBUILD DOWNLOAD: https://github.com/OpenSC/pkcs11-helper/releases/download/pkcs11-helper-1.31.0/pkcs11-helper-1.31.0.tar.bz2
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -434,7 +434,7 @@ SLACKBUILD SHORT DESCRIPTION:  pkcs11-helper (PKCS#11 helper library)
 
 SLACKBUILD NAME: pkcs11-provider
 SLACKBUILD LOCATION: ./pkcs11-provider
-SLACKBUILD FILES: pkcs11-provider.info pkcs11-provider.SlackBuild slack-desc
+SLACKBUILD FILES: pkcs11-provider.SlackBuild pkcs11-provider.info slack-desc
 SLACKBUILD VERSION: 1.3.0
 SLACKBUILD DOWNLOAD: https://github.com/openssl-projects/pkcs11-provider/releases/download/v1.3.0/pkcs11-provider-1.3.0.tar.xz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -445,7 +445,7 @@ SLACKBUILD SHORT DESCRIPTION:  pkcs11-provider (OpenSSL provider for PKCS#11 mod
 
 SLACKBUILD NAME: python_pkcs11
 SLACKBUILD LOCATION: ./python_pkcs11
-SLACKBUILD FILES: python_pkcs11.info python_pkcs11.SlackBuild slack-desc
+SLACKBUILD FILES: python_pkcs11.SlackBuild python_pkcs11.info slack-desc
 SLACKBUILD VERSION: 0.10.1
 SLACKBUILD DOWNLOAD: https://github.com/pyauth/python-pkcs11/releases/download/v0.10.1/python_pkcs11-0.10.1.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -456,7 +456,7 @@ SLACKBUILD SHORT DESCRIPTION:
 
 SLACKBUILD NAME: rebased
 SLACKBUILD LOCATION: ./rebased
-SLACKBUILD FILES: doinst.sh rebased.info rebased.SlackBuild rebased-updater slack-desc
+SLACKBUILD FILES: doinst.sh rebased-updater rebased.SlackBuild rebased.info slack-desc
 SLACKBUILD VERSION: 1.1.25
 SLACKBUILD DOWNLOAD: https://github.com/DetachHead/rebased/releases/download/1.1.25/rebased.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -467,7 +467,7 @@ SLACKBUILD SHORT DESCRIPTION:  rebased (git client based on the IntelliJ platfor
 
 SLACKBUILD NAME: redis
 SLACKBUILD LOCATION: ./redis
-SLACKBUILD FILES: doinst.sh rc.redis redis.info redis.logrotate redis.SlackBuild slack-desc
+SLACKBUILD FILES: doinst.sh rc.redis redis.SlackBuild redis.info redis.logrotate slack-desc
 SLACKBUILD VERSION: 8.12.2
 SLACKBUILD DOWNLOAD: https://github.com/redis/redis/archive/refs/tags/8.12.2.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -478,7 +478,7 @@ SLACKBUILD SHORT DESCRIPTION:  redis (Key-Value Store)
 
 SLACKBUILD NAME: rubymine
 SLACKBUILD LOCATION: ./rubymine
-SLACKBUILD FILES: rubymine.info rubymine.SlackBuild slack-desc
+SLACKBUILD FILES: rubymine.SlackBuild rubymine.info slack-desc
 SLACKBUILD VERSION: 2017.3.1
 SLACKBUILD DOWNLOAD: http://download.jetbrains.com/ruby/RubyMine-2017.3.1.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -489,7 +489,7 @@ SLACKBUILD SHORT DESCRIPTION:  RubyIDE based on JetBrain's IDEA
 
 SLACKBUILD NAME: tailcat
 SLACKBUILD LOCATION: ./tailcat
-SLACKBUILD FILES: doinst.sh slack-desc tailcat.info tailcat.SlackBuild tailcat-updater
+SLACKBUILD FILES: doinst.sh slack-desc tailcat-updater tailcat.SlackBuild tailcat.info
 SLACKBUILD VERSION: 0.8.0
 SLACKBUILD DOWNLOAD: https://github.com/tailscale/tailcat/releases/download/v0.8.0/tailcat_0.8.0_linux_amd64.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -500,7 +500,7 @@ SLACKBUILD SHORT DESCRIPTION:  tailcat (netcat over Tailscale data plane)
 
 SLACKBUILD NAME: tpm2-abrmd
 SLACKBUILD LOCATION: ./tpm2-abrmd
-SLACKBUILD FILES: doinst.sh rc.tpm2-abrmd slack-desc tpm2-abrmd.info tpm2-abrmd.SlackBuild
+SLACKBUILD FILES: doinst.sh rc.tpm2-abrmd slack-desc tpm2-abrmd.SlackBuild tpm2-abrmd.info
 SLACKBUILD VERSION: 3.1.0
 SLACKBUILD DOWNLOAD: https://github.com/tpm2-software/tpm2-abrmd/releases/download/3.1.0/tpm2-abrmd-3.1.0.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -511,7 +511,7 @@ SLACKBUILD SHORT DESCRIPTION:  tpm2-abrmd (TPM2 Access Broker & Resource Manager
 
 SLACKBUILD NAME: tpm2-pkcs11
 SLACKBUILD LOCATION: ./tpm2-pkcs11
-SLACKBUILD FILES: slack-desc tpm2-pkcs11.info tpm2-pkcs11.SlackBuild
+SLACKBUILD FILES: slack-desc tpm2-pkcs11.SlackBuild tpm2-pkcs11.info
 SLACKBUILD VERSION: 1.10.1
 SLACKBUILD DOWNLOAD: https://github.com/tpm2-software/tpm2-pkcs11/releases/download/1.10.1/tpm2-pkcs11-1.10.1.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -520,31 +520,9 @@ SLACKBUILD MD5SUM_x86_64:
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  tpm2-pkcs11 (PKCS#11 interface for TPM2 hardware)
 
-SLACKBUILD NAME: tpm2_pytss
-SLACKBUILD LOCATION: ./tpm2_pytss
-SLACKBUILD FILES: slack-desc tpm2_pytss.info tpm2_pytss.SlackBuild
-SLACKBUILD VERSION: 3.0.0
-SLACKBUILD DOWNLOAD: https://github.com/tpm2-software/tpm2-pytss/archive/refs/tags/3.0.0.tar.gz
-SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 18496ac9f03381b005a5c35ab23da817
-SLACKBUILD MD5SUM_x86_64: 
-SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
-SLACKBUILD SHORT DESCRIPTION: 
-
-SLACKBUILD NAME: tpm2_requirements
-SLACKBUILD LOCATION: ./tpm2_requirements
-SLACKBUILD FILES: 70-tpm2-udev.rules doinst.sh openssl_tpm.cnf.in slack-desc tpm2_check_requirements tpm2_requirements.info tpm2_requirements.SlackBuild
-SLACKBUILD VERSION: 1.1
-SLACKBUILD DOWNLOAD: 
-SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 
-SLACKBUILD MD5SUM_x86_64: 
-SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
-SLACKBUILD SHORT DESCRIPTION:  tpm2_requirements (TPM2 udev rules and system requirements)
-
 SLACKBUILD NAME: tpm2-tools
 SLACKBUILD LOCATION: ./tpm2-tools
-SLACKBUILD FILES: slack-desc tpm2-tools.info tpm2-tools.SlackBuild
+SLACKBUILD FILES: slack-desc tpm2-tools.SlackBuild tpm2-tools.info
 SLACKBUILD VERSION: 5.8
 SLACKBUILD DOWNLOAD: https://github.com/tpm2-software/tpm2-tools/releases/download/5.8/tpm2-tools-5.8.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -555,7 +533,7 @@ SLACKBUILD SHORT DESCRIPTION:  tpm2-tools (TPM2 command line tools)
 
 SLACKBUILD NAME: tpm2-tss
 SLACKBUILD LOCATION: ./tpm2-tss
-SLACKBUILD FILES: doinst.sh rc.tpm2-tss slack-desc tpm2-tss.info tpm2-tss.SlackBuild
+SLACKBUILD FILES: doinst.sh rc.tpm2-tss slack-desc tpm2-tss.SlackBuild tpm2-tss.info
 SLACKBUILD VERSION: 4.1.7
 SLACKBUILD DOWNLOAD: https://github.com/tpm2-software/tpm2-tss/releases/download/4.1.7/tpm2-tss-4.1.7.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
@@ -564,9 +542,31 @@ SLACKBUILD MD5SUM_x86_64:
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  tpm2-tss (TPM2 software stack)
 
+SLACKBUILD NAME: tpm2_pytss
+SLACKBUILD LOCATION: ./tpm2_pytss
+SLACKBUILD FILES: slack-desc tpm2_pytss.SlackBuild tpm2_pytss.info
+SLACKBUILD VERSION: 3.0.0
+SLACKBUILD DOWNLOAD: https://github.com/tpm2-software/tpm2-pytss/archive/refs/tags/3.0.0.tar.gz
+SLACKBUILD DOWNLOAD_x86_64: 
+SLACKBUILD MD5SUM: 18496ac9f03381b005a5c35ab23da817
+SLACKBUILD MD5SUM_x86_64: 
+SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
+SLACKBUILD SHORT DESCRIPTION: 
+
+SLACKBUILD NAME: tpm2_requirements
+SLACKBUILD LOCATION: ./tpm2_requirements
+SLACKBUILD FILES: 70-tpm2-udev.rules doinst.sh openssl_tpm.cnf.in slack-desc tpm2_check_requirements tpm2_requirements.SlackBuild tpm2_requirements.info
+SLACKBUILD VERSION: 1.1
+SLACKBUILD DOWNLOAD: 
+SLACKBUILD DOWNLOAD_x86_64: 
+SLACKBUILD MD5SUM: 
+SLACKBUILD MD5SUM_x86_64: 
+SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
+SLACKBUILD SHORT DESCRIPTION:  tpm2_requirements (TPM2 udev rules and system requirements)
+
 SLACKBUILD NAME: unixODBC
 SLACKBUILD LOCATION: ./unixODBC
-SLACKBUILD FILES: doinst.sh README slack-conflicts slack-desc unixODBC.info unixODBC.SlackBuild
+SLACKBUILD FILES: README doinst.sh slack-conflicts slack-desc unixODBC.SlackBuild unixODBC.info
 SLACKBUILD VERSION: 2.3.14
 SLACKBUILD DOWNLOAD: http://www.unixodbc.org/unixODBC-2.3.14.tar.gz
 SLACKBUILD DOWNLOAD_x86_64: 
