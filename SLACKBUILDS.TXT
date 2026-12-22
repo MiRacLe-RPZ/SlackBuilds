@@ -267,10 +267,10 @@ SLACKBUILD SHORT DESCRIPTION:  nginx (http/imap/pop3 proxy)
 SLACKBUILD NAME: opencode-desktop
 SLACKBUILD LOCATION: ./opencode-desktop
 SLACKBUILD FILES: doinst.sh opencode-desktop-updater opencode-desktop.SlackBuild opencode-desktop.info slack-desc
-SLACKBUILD VERSION: 2.6.5
-SLACKBUILD DOWNLOAD: https://github.com/anomalyco/opencode/releases/download/v2.6.5/opencode-desktop-linux-amd64.deb
+SLACKBUILD VERSION: 2.6.7
+SLACKBUILD DOWNLOAD: https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 492b2d207ba8c82361d9b9fa5a8e5d53
+SLACKBUILD MD5SUM: adeaeda92990a6e321a05e6523f81fd7
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  opencode-desktop (Open source AI coding agent)
@@ -289,10 +289,10 @@ SLACKBUILD SHORT DESCRIPTION:  openvpn (secure IP tunnel daemon)
 SLACKBUILD NAME: orca
 SLACKBUILD LOCATION: ./orca
 SLACKBUILD FILES: doinst.sh orca-updater orca.SlackBuild orca.info slack-desc
-SLACKBUILD VERSION: 1.4.318
-SLACKBUILD DOWNLOAD: https://github.com/stablyai/orca/releases/download/v1.4.318/orca-ide_1.4.318_amd64.deb
+SLACKBUILD VERSION: 1.4.319
+SLACKBUILD DOWNLOAD: https://github.com/stablyai/orca/releases/download/v1.4.319/orca-ide_1.4.319_amd64.deb
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: 3fed5ccc4066eeb0167bafe95da5ffe8
+SLACKBUILD MD5SUM: 96603a8be6fcfdb86b6ba3a067671fb2
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  orca (Stably AI agent IDE)
@@ -379,10 +379,10 @@ SLACKBUILD SHORT DESCRIPTION:  php-readline
 SLACKBUILD NAME: php-redis
 SLACKBUILD LOCATION: ./php-redis
 SLACKBUILD FILES: doinst.sh php-redis.SlackBuild php-redis.info redis.ini slack-desc slack-required
-SLACKBUILD VERSION: 6.3.0
-SLACKBUILD DOWNLOAD: https://pecl.php.net/get/redis-6.3.0.tgz
+SLACKBUILD VERSION: 6.4.0
+SLACKBUILD DOWNLOAD: https://pecl.php.net/get/redis-6.4.0.tgz
 SLACKBUILD DOWNLOAD_x86_64: 
-SLACKBUILD MD5SUM: ac080d0329813bb1291d0697c6f539c4
+SLACKBUILD MD5SUM: a4b88ddbe228605c66f8e21284fc244e
 SLACKBUILD MD5SUM_x86_64: 
 SLACKBUILD MAINTAINER: MiRacLe.RPZ <miracle@rpz.name>
 SLACKBUILD SHORT DESCRIPTION:  php-redis
